@@ -121,7 +121,7 @@
   h1{
     font-family: var(--display);
     font-weight: 600;
-    font-size: clamp(40px, 5.2vw, 76px);
+    font-size: clamp(32px, 4vw, 60px);
     line-height: 1.02;
     letter-spacing: -0.02em;
     margin-bottom: 28px;
@@ -264,11 +264,23 @@
     background: var(--paper);
     padding: 36px 28px 32px;
     display: flex; flex-direction: column;
-    min-height: 260px;
     transition: background .2s;
     position: relative;
+    cursor: pointer;
+    user-select: none;
   }
   .service:hover{background: var(--white);}
+  .service::after{
+    content: "+";
+    position: absolute; top: 16px; right: 18px;
+    font-size: 20px; line-height: 1;
+    color: var(--orange);
+    font-weight: 300;
+    transition: transform .2s;
+  }
+  .service.open::after{ transform: rotate(45deg); }
+  .service p{ display: none; }
+  .service.open p{ display: block; }
   .service .ico{
     width: 44px; height: 44px;
     display:flex; align-items:center; justify-content:center;
@@ -705,7 +717,8 @@
     content: ""; flex: 1; height: 1px; background: var(--line);
   }
   .clients-grid--partners{grid-template-columns: repeat(2, 1fr);}
-  .clients-grid--partners .client{aspect-ratio: 32/9;}
+  .clients-grid--partners .client{aspect-ratio: unset; min-height: 100px; padding: 28px 20px;}
+  .clients-grid--partners .client .name{font-size: clamp(15px, 2vw, 20px); word-break: break-word; text-align: center;}
   @media (max-width: 560px){
     .clients-grid--partners{grid-template-columns: 1fr;}
   }
@@ -882,7 +895,7 @@
     <div class="hero-copy">
       <div class="eyebrow">Glasfaser · NE3 &amp; NE4 · Bundesweit</div>
       <h1>Glasfaser, gebaut von Profis &mdash; <em>vom Hauptkabel bis zur Steckdose.</em></h1>
-      <p class="hero-sub">Wir planen, bauen und aktivieren Glasfasernetze auf Netzebene 3 und 4. Tiefbau, Einblastechnik, Spleißarbeiten und Messtechnik &mdash; alles aus einer Hand. Deutschlandweit.</p>
+      <p class="hero-sub">End-to-End-Lösungen für Glasfasernetze auf Netzebenen 3 und 4 &mdash; von Tiefbau und Einblastechnik über Spleißarbeiten und Messtechnik bis zur Inbetriebnahme &mdash; alles aus einer Hand, deutschlandweit.</p>
       <div class="hero-ctas">
         <a href="#kontakt" class="btn btn-primary">
           Projekt anfragen
@@ -892,8 +905,8 @@
       </div>
       <div class="hero-stats">
         <div class="stat"><div class="num">15+</div><div class="lbl">Jahre Erfahrung</div></div>
-        <div class="stat"><div class="num">NE3 / NE4</div><div class="lbl">Vollumfänglich</div></div>
-        <div class="stat"><div class="num">Bundesweit</div><div class="lbl">Deutschland</div></div>
+        <div class="stat"><div class="num">NE3 / NE4</div><div class="lbl">umfassend</div></div>
+        <div class="stat"><div class="num">🇩🇪 Bundesweit</div><div class="lbl">Deutschlandweit im Einsatz</div></div>
       </div>
     </div>
     <div class="hero-visual">
@@ -906,23 +919,25 @@
 <!-- ============ TICKER ============ -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span>NE3 Trassenbau</span>
+    <span>NE3-Ausbau</span>
     <span>NE4 Hausinstallation</span>
     <span>Einblastechnik</span>
-    <span>Hausanschluss (HAA)</span>
+    <span>Hausanschluss (HA)</span>
     <span>Spleißarbeiten</span>
     <span>OTDR Messtechnik</span>
-    <span>Aktivierung &amp; Inbetriebnahme</span>
+    <span>Aktivierung</span>
     <span>Tiefbau</span>
+    <span>Nachanschlüsse</span>
     <!-- duplicate for seamless loop -->
-    <span>NE3 Trassenbau</span>
+    <span>NE3-Ausbau</span>
     <span>NE4 Hausinstallation</span>
     <span>Einblastechnik</span>
-    <span>Hausanschluss (HAA)</span>
+    <span>Hausanschluss (HA)</span>
     <span>Spleißarbeiten</span>
     <span>OTDR Messtechnik</span>
-    <span>Aktivierung &amp; Inbetriebnahme</span>
+    <span>Aktivierung</span>
     <span>Tiefbau</span>
+    <span>Nachanschlüsse</span>
   </div>
 </div>
 
@@ -932,9 +947,9 @@
     <div class="section-head">
       <div>
         <div class="label">Leistungen</div>
-        <h2>Alle Gewerke der Glasfaserinstallation.</h2>
+        <h2>Alle Fachgewerke im Glasfaserausbau.</h2>
       </div>
-      <p>Von der ersten Baggerschaufel bis zum aktiven Anschluss in der Wohnung &mdash; wir decken den gesamten Lebenszyklus eines Glasfaserprojekts ab. Saubere Arbeit, dokumentiert und messbar.</p>
+      <p>Von der ersten Baggerschaufel bis zum aktiven Anschluss in der Wohnung &mdash; wir decken den gesamten Lebenszyklus eines Glasfaserprojekts ab. Saubere Arbeit, dokumentiert, messbar &mdash; vollständig nachvollziehbar.</p>
     </div>
 
     <div class="service-grid">
@@ -963,15 +978,15 @@
       <div class="service">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 20h18M5 20v-6l3-2 3 2v6M14 20V8l3-2 3 2v12"/></svg></div>
         <h3>Tiefbau</h3>
-        <p>Gräben, Spülbohrungen, Verlegung von Leerrohrverbänden, Wiederherstellung &mdash; gem. RSA 21 abgesichert.</p>
+        <p>Gräben, Erdrakete-Querungen, Verlegung von Leerrohrverbänden, Wiederherstellung &mdash; gem. RSA 21 abgesichert.</p>
         <span class="tag">Erdarbeiten</span>
       </div>
 
       <div class="service">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 21V10l8-6 8 6v11M9 21v-7h6v7M2 10l10-7 10 7"/></svg></div>
-        <h3>Hausanschluss (HAA)</h3>
+        <h3>Hausanschluss (HA)</h3>
         <p>Wand- und Kerndurchbrüche, APL-Setzen, Übergabe an NE4 &mdash; nach Vorgaben der Netzbetreiber.</p>
-        <span class="tag">HAA</span>
+        <span class="tag">HA</span>
       </div>
 
       <div class="service">
@@ -1017,7 +1032,7 @@
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 17H7A5 5 0 017 7h2M15 7h2a5 5 0 010 10h-2M8 12h8"/></svg></div>
         <div class="feature-body">
           <h3>Spezialist für Nachanschlüsse</h3>
-          <p>Nachträgliche Hausanschlüsse sind unsere Stärke. Wir bauen, queren grabenlos mit der Erdrakete und stellen Oberflächen wieder her &mdash; von Asphalt bis Pflaster, sauber und fachgerecht.</p>
+          <p>Nachträgliche Hausanschlüsse gehören zu unserem Kernleistungsportfolio &mdash; dafür verfügen wir über standardisierte Prozesse. Wir bauen, queren grabenlos mit der Erdrakete und stellen Oberflächen wieder her &mdash; von Asphalt bis Pflaster, sauber und fachgerecht.</p>
           <div class="chips">
             <span class="chip">Nachanschlüsse</span>
             <span class="chip">Erdrakete</span>
@@ -1045,6 +1060,8 @@
         <p><strong>Wir bauen Glasfasernetze, die funktionieren.</strong> Unsere Monteure und Techniker arbeiten seit vielen Jahren auf NE3- und NE4-Baustellen und kennen die Anforderungen der großen Netzbetreiber im Detail &mdash; von der Trassenplanung bis zum Spleißprotokoll.</p>
         <p>Wir arbeiten <strong>strukturiert, dokumentiert und sicher.</strong> Jedes Projekt wird gem. den Vorgaben des jeweiligen Auftraggebers durchgeführt &mdash; mit lückenloser Bauakte, Messprotokollen und sauberer Übergabe. Verkehrssicherung und Arbeitsschutz nach den geltenden Richtlinien sind für uns Standard.</p>
         <p>Sitz in Deutschland, mit eigenen Kolonnen <strong>bundesweit im Einsatz</strong>.</p>
+        <p>Wir sind sowohl im Neubau als auch bei der <strong>Fertigstellung und Übernahme unvollständiger Ausbauprojekte</strong> tätig.</p>
+        <p><strong>Unsere Stärke:</strong> Zuverlässige End-to-End-Umsetzung von Glasfaserprojekten &mdash; vom ersten Spatenstich bis zur sauberen Übergabe.</p>
       </div>
 
       <div class="about-visual">
@@ -1248,5 +1265,10 @@
   </div>
 </footer>
 
+<script>
+  document.querySelectorAll('.service').forEach(s => {
+    s.addEventListener('click', () => s.classList.toggle('open'));
+  });
+</script>
 </body>
 </html>
